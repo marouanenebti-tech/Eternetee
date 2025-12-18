@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternatee - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">  
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <div class="form-container">
+            <div class="logo">
+                <img src="logoeternetee.png" alt="Eternatee Logo">
+            </div>
+            <div id="login-form">
+                <h2>Login to Eternatee</h2>
+                <form id="loginForm">
+                    <input type="email" placeholder="Email or Username" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <span class="toggle-link" onclick="toggleForm()">Sign Up</span></p>
+            </div>
+            <div id="signup-form" class="hidden">
+                <h2>Sign Up for Eternatee</h2>
+                <form id="signupForm">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Already have an account? <span class="toggle-link" onclick="toggleForm()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            loginForm.classList.toggle('hidden');
+            signupForm.classList.toggle('hidden');
+        }
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! (Demo only - integrate with backend)');
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = this.querySelector('input[type="password"]').value;
+            const confirmPassword = this.querySelectorAll('input[type="password"]')[1].value;
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            alert('Sign-up successful! (Demo only - integrate with backend)');
+        });
+    </script>
+    <script>
+document.addEventListener('mousemove', function(e) {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    const moveX = (x - 0.5) * 120; 
+    const moveY = (y - 0.5) * 120;
+    document.querySelector('.stars').style.backgroundPosition = 
+        `${100 + moveX}px ${100 + moveY}px, 
+        ${80 + moveX}px ${60 + moveY}px, 
+        ${120 + moveX}px ${140 + moveY}px, 
+        ${160 + moveX}px ${180 + moveY}px, 
+        ${200 + moveX}px ${220 + moveY}px`;
+});
+</script>
+</body> 
+</html>

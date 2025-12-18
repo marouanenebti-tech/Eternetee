@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="style1.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="website icon" type=png href="logoeternetee.png">
+    <title>Eternatee front-page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <header>
+        <div class="logo">
+            <img src="logoeternetee.png" alt="Logo">
+        </div>
+        <div>
+            <nav>
+                <form role="search">
+                    <div class="navbar">
+                        <input class="search-bar" type="search" placeholder="search" aria-label="search"/>
+                    </div>
+                </form>
+            </nav>
+        </div>
+        <div class="buttons" id="pcOptions">
+            <button onclick="window.location.href='home.html'">Home</button>
+            <button  onclick="https://www.instagram.com/nebti._.marwenn/?__pwa=1">Contact Us</button>
+            <button onclick="window.location.href='eternatee.html'" class="last-header-button">login/register</button>
+        </div>
+       <div class="mobile-menu-btn" onclick="toggleMenu()">
+            &#8942;
+        </div>
+        <div class="options-box" id="mobileOptions" >
+            <button class="option-btn" onclick="window.location.href='home.html'">Home</button>
+            <button class="option-btn"  onclick="https://www.instagram.com/nebti._.marwenn/?__pwa=1">Contact</button>
+            <button class="option-btn" onclick="window.location.href='eternatee.html'">Login / Register</button>
+        </div>
+    </header>
+    <div class="slogan-box ">
+        <span id="slogan-phrase" class="swipe-in"></span>
+    </div>
+
+    <div class="welcoming-phrase-box">
+        <p class="welcoming-phrase">Welcome to Eternetee where creativity meets style, innovation, and quality.</p>
+    </div>
+    <div class="container">
+        <div class="instruction-box">  
+            <p class="instruction">To start : Choose your style:</p>   
+        </div>
+        <div class="row">
+            <div class="col">
+                <div>
+                    <img src="Heavy_Cotton_T-Shirt_Black-removebg-preview.png" alt="eternatee mockup" class="mockup-image">
+                </div>  
+                <div class="box-item-button">
+                    <button class="item-button" onclick="window.location.href='hoodie.html'">hoodie!</button>
+                </div>
+
+            </div>
+            <div class="col">
+                <div>
+                    <img src="Heavy_Cotton_T-Shirt_Black-removebg-preview.png" alt="eternatee mockup" class="mockup-image">
+                </div>
+                <div class="box-item-button">
+                    <button class="item-button" onclick="window.location.href='T-shirt.html'">T-shirt</button>
+                </div>
+            </div>
+            <div class="col">
+                
+                    <div>
+                        <img src="Heavy_Cotton_T-Shirt_Black-removebg-preview.png" alt="eternatee mockup" class="mockup-image">
+                    </div>
+                    <div class="box-item-button">
+                        <button onclick="window.location.href='polo.html'" class="item-button">polo</button>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const phrases = [
+            "Endless designs.",
+            "Infinite creativity.",
+            "Unlimited choices."
+        ];
+        let idx = 0;
+        const sloganElem = document.getElementById('slogan-phrase');
+
+        function showNextPhrase() {
+            sloganElem.classList.remove('swipe-in');
+            void sloganElem.offsetWidth; 
+            sloganElem.textContent = phrases[idx];
+            sloganElem.classList.add('swipe-in');
+            idx = (idx + 1) % phrases.length;
+        }
+
+        showNextPhrase();
+        setInterval(showNextPhrase, 2000);
+    </script>
+    <script>
+let lastTime = 0;
+document.addEventListener('mousemove', function(e) {
+    const now = Date.now();
+    if (now - lastTime < 16) return; // ~60fps
+    lastTime = now;
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    const moveX = (x - 0.5) * 120; 
+    const moveY = (y - 0.5) * 120;
+    document.querySelector('.stars').style.backgroundPosition = 
+        `${100 + moveX}px ${100 + moveY}px, 
+         ${80 + moveX}px ${60 + moveY}px, 
+         ${120 + moveX}px ${140 + moveY}px, 
+         ${160 + moveX}px ${180 + moveY}px, 
+         ${200 + moveX}px ${220 + moveY}px`;
+});
+function toggleMenu() {
+    const mobileOptions = document.getElementById("mobileOptions");
+    const pcButtons = document.getElementById('pcOptions');
+    const header = document.querySelector('header');
+
+    mobileOptions.classList.toggle("active");
+    document.body.classList.toggle("no-scroll");
+
+    // hide desktop header buttons while mobile menu is open
+    if (pcButtons) pcButtons.classList.toggle('hidden');
+
+    // add a header-level state so breakpoint changes won't accidentally reveal buttons
+    if (header) header.classList.toggle('menu-open');
+} 
+// Better responsive handling using matchMedia and class toggles
+document.addEventListener('DOMContentLoaded', () => {
+    const pcButtons = document.getElementById('pcOptions');
+    const mobileOptions = document.getElementById('mobileOptions');
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+
+    const mq = window.matchMedia('(max-width: 768px)');
+
+    function updateButtons() {
+        if (mq.matches) {
+            if (pcButtons) pcButtons.classList.add('hidden');
+            if (mobileBtn) mobileBtn.classList.remove('hidden');
+            // keep menu closed on breakpoint changes unless user has it open
+            if (mobileOptions && !mobileOptions.classList.contains('active')) mobileOptions.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        } else {
+            // on desktop, only show pcButtons when the mobile menu is NOT open
+            if (pcButtons && !(mobileOptions && mobileOptions.classList.contains('active'))) pcButtons.classList.remove('hidden');
+            if (mobileBtn) mobileBtn.classList.add('hidden');
+            if (mobileOptions && !mobileOptions.classList.contains('active')) mobileOptions.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        }
+    }
+
+    function closeMenu() {
+        if (!mobileOptions) return;
+        if (mobileOptions.classList.contains('active')) {
+            mobileOptions.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+            if (pcButtons) pcButtons.classList.remove('hidden');
+            const header = document.querySelector('header');
+            if (header) header.classList.remove('menu-open');
+        }
+    }
+
+    // Close when clicking an option or pressing Escape
+    if (mobileOptions) {
+        mobileOptions.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', closeMenu));
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+
+    updateButtons();
+    if (mq.addEventListener) mq.addEventListener('change', updateButtons);
+    else mq.addListener(updateButtons);
+    window.addEventListener('resize', updateButtons);
+});
+</script>
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Eternetee. All rights reserved.</p>
+        <p>
+            <a href="#" aria-label="Facebook">Facebook</a>  
+            <a href="#" aria-label="Twitter">Twitter</a> 
+            <a href="#" aria-label="Instagram">Instagram</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>
